@@ -1,0 +1,22 @@
+<?php
+
+namespace Database\Factories;
+
+use Illuminate\Database\Eloquent\Factories\Factory;
+use App\Models\Product;
+
+class ProductFactory extends Factory
+{
+    protected $model = Product::class;
+
+    public function definition()
+    {
+        return [
+            'name' => $this->faker->words(3, true),
+            'description' => $this->faker->sentence(12),
+            'price' => $this->faker->randomFloat(2, 5, 200),
+            'stock_quantity' => $this->faker->numberBetween(0, 50),
+            'image' => null,
+        ];
+    }
+}
